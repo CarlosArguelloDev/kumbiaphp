@@ -1,0 +1,31 @@
+<?= Bform::btn_agregar("empleados/registrar", "Registrar") ?>
+<table class="table table-sm table-hover table-striped">
+    <thead>
+    <tr>
+        <th>Imagen</th>
+        <th>Acción</th>
+        <th>Nombre</th>
+        <th>Puesto</th>
+        <th>Email</th>
+        <th>Teléfono</th>
+        <th>Salario</th>
+    </tr>
+    </thead>
+    <tbody>
+    <?php foreach ($empleados as $e): ?>
+        <tr>
+            <td><?= Bhtml::img("empleados/{$e->id}.png", "Imagen {$e->nombre}", ["width" => "64px"])?></td>
+            <td>
+                <?= Html::link("empleados/ver/{$e->id}", "ver") ?>
+
+            </td>
+            <td><?= $e->nombre ?></td>
+            <td><?= $e->puesto ?></td>
+            <td><?= $e->email ?></td>
+            <td><?= $e->telefono ?></td>
+            <td>$<?= number_format((float)$e->salario, 2) ?></td>
+        </tr>
+    <?php endforeach; ?>
+    </tbody>
+</table>
+

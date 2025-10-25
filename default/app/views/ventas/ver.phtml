@@ -1,0 +1,51 @@
+<table class="table table-sm table-hover table-striped">
+    <thead>
+    <tr>
+        <td><b>Folio</b></td>
+        <td><b><?= $venta->folio ?></b></td>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+        <td><strong>Cliente</strong></td>
+        <td><?= $venta->getComprador()-> nombre ?></td>
+    </tr>
+    <tr>
+        <td><strong>Empleado</strong></td>
+        <td><?= $venta->getVendedor()-> nombre ?></td>
+    </tr>
+    <tr>
+        <td><strong>Fecha</strong></td>
+        <td><?= $venta->fecha ?></td>
+    </tr>
+    <tr>
+        <td><strong>Método de pago</strong></td>
+        <td><?= $venta->metodo_pago ?></td>
+    </tr>
+    <tr>
+        <td><strong>Estado</strong></td>
+        <td><?= $venta->estado ?></td>
+    </tr>
+    <tr>
+        <td><strong>Subtotal</strong></td>
+        <td><?= $venta->subtotal ?></td>
+    </tr>
+    <tr>
+        <td><strong>Descuento total</strong></td>
+        <td><?= $venta->descuento_total ?></td>
+    </tr>
+    <tr>
+        <td><strong>Impuesto total</strong></td>
+        <td><?= $venta->impuesto_total ?></td>
+    </tr>
+    <tr>
+        <td><strong>Total</strong></td>
+        <td><?= $venta->total ?></td>
+    </tr>
+    <tr>
+        <td><strong>Notas</strong></td>
+        <td><?= $venta->notas ?></td>
+    </tr>
+    </tbody>
+</table>
+<?= Bform::btn_editar("ventas/editar/{$venta->id}", "Editar") ?>

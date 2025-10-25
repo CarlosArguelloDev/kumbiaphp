@@ -1,0 +1,46 @@
+<?= Bhtml::img("empleados/{$empleado->id}.png", "Imagen {$empleado->nombre}", ["width" => "256px"])?>
+<table class="table table-sm table-hover table-striped">
+    <thead>
+    <tr>
+        <td><b>Empleado</b></td>
+        <td><b><?= $empleado->nombre ?></b></td>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+        <td><strong>Puesto</strong></td>
+        <td><?= $empleado->puesto ?></td>
+    </tr>
+    <tr>
+        <td><strong>Email</strong></td>
+        <td><?= $empleado->email ?></td>
+    </tr>
+    <tr>
+        <td><strong>Teléfono</strong></td>
+        <td><?= $empleado->telefono ?></td>
+    </tr>
+    <tr>
+        <td><strong>Salario</strong></td>
+        <td><?= $empleado->salario ?></td>
+    </tr>
+    </tbody>
+</table>
+<table class="table table-hover table-striped table-sm">
+    <thead>
+    <tr>
+        <th>Vendedor</th>
+        <th>Total</th>
+        <th>notas</th>
+    </tr>
+    </thead>
+    <tbody>
+    <?php foreach ($empleado->getVentas() as $v): ?>
+        <tr>
+            <td><?= $v->getVendedor()->nombre ?></td>
+            <td><?= $v->total ?></td>
+            <td><?= $v->notas ?></td>
+        </tr>
+    <?php endforeach; ?>
+    </tbody>
+</table>
+<?= Bform::btn_editar("empleados/editar/{$empleado->id}", "Editar") ?>

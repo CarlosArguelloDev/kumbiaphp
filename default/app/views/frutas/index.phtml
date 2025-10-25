@@ -1,0 +1,33 @@
+<?= Bform::btn_agregar("frutas/registrar", "Registrar") ?>
+<table class="table table-sm table-hover table-striped">
+    <thead>
+    <tr>
+        <th>Imagen</th>
+        <th>Acción</th>
+        <th>Nombre</th>
+        <th>Color</th>
+        <th>Origen</th>
+        <th>Precio</th>
+        <th>Temporada</th>
+        <th>Vitamina principal</th>
+        <th>Peso promedio</th>
+        <th>Es tropical?</th>
+    </tr>
+    </thead>
+    <tbody>
+    <?php foreach ($frutas as $f): ?>
+        <tr>
+            <td> <?= Bhtml::img("frutas/{$f->id}.png", "Imagen {$f->nombre}", ["width" => "80px"])?></td>
+            <td><?= Html::link("frutas/ver/{$f->id}", "ver") ?></td>
+            <td><?= $f->nombre ?></td>
+            <td><?= $f->color ?></td>
+            <td><?= $f->origen ?></td>
+            <td>$<?= isset($f->precio) ? number_format((float)$f->precio, 2) : "0.00" ?></td>
+            <td><?= $f->temporada ?></td>
+            <td><?= $f->vitamina_principal ?></td>
+            <td><?= $f->peso_promedio ?> g</td>
+            <td><?= ($f->es_tropical) ? "Sí" : "No" ?></td>
+        </tr>
+    <?php endforeach; ?>
+    </tbody>
+</table>

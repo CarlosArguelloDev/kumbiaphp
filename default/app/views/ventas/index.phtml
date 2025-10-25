@@ -1,0 +1,41 @@
+<?= Bform::btn_agregar("ventas/registrar", "Registrar") ?>
+<table class="table table-sm table-hover table-striped">
+    <thead>
+    <tr>
+        <th>Acción</th>
+        <th>Folio</th>
+        <th>Cliente</th>
+        <th>Empleado</th>
+        <th>Fecha</th>
+        <th>Método de Pago</th>
+        <th>Condición</th>
+        <th>Estado</th>
+        <th>Subtotal</th>
+        <th>Descuento Total</th>
+        <th>Impuesto Total</th>
+        <th>Total</th>
+        <th>Notas</th>
+    </tr>
+    </thead>
+    <tbody>
+    <?php foreach ($ventas as $v): ?>
+        <tr>
+            <td>
+                <?= Bhtml::link("ventas/ver/{$v->id}", "ver") ?>
+            </td>
+            <td><?= $v->folio ?></td>
+            <td><?= $v->getComprador() -> nombre ?></td>
+            <td><?= $v->getVendedor() -> nombre ?></td>
+            <td><?= date("d/m/Y", strtotime($v->fecha)) ?></td>
+            <td><?= $v->metodo_pago ?></td>
+            <td><?= $v->condicion ?></td>
+            <td><?= $v->estado ?></td>
+            <td>$<?= number_format((float)$v->subtotal, 2) ?></td>
+            <td>$<?= number_format((float)$v->descuento_total, 2) ?></td>
+            <td>$<?= number_format((float)$v->impuesto_total, 2) ?></td>
+            <td><strong>$<?= number_format((float)$v->total, 2) ?></strong></td>
+            <td><?= $v->notas ?></td>
+        </tr>
+    <?php endforeach; ?>
+    </tbody>
+</table>

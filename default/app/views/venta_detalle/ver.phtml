@@ -1,0 +1,47 @@
+<table class="table table-sm table-hover table-striped">
+    <tr>
+        <th>ID</th>
+        <td><?= $venta_detalle->id ?></td>
+    </tr>
+    <tr>
+        <th>Venta ID</th>
+        <td><?= $venta_detalle->getVenta() -> folio ?></td>
+    </tr>
+    <tr>
+        <th>Fruta ID</th>
+        <td><?= $venta_detalle->getFruta() -> nombre?></td>
+    </tr>
+    <tr>
+        <th>Descripción</th>
+        <td><?= $venta_detalle->descripcion ?></td>
+    </tr>
+    <tr>
+        <th>Unidad</th>
+        <td><?= $venta_detalle->unidad ?></td>
+    </tr>
+    <tr>
+        <th>Cantidad</th>
+        <td><?= $venta_detalle->cantidad ?></td>
+    </tr>
+    <tr>
+        <th>Precio Unitario</th>
+        <td>$<?= $venta_detalle->precio_unitario ?></td>
+    </tr>
+    <tr>
+        <th>Descuento</th>
+        <td>$<?= $venta_detalle->descuento ?></td>
+    </tr>
+    <tr>
+        <th>Impuesto (%)</th>
+        <td><?= $venta_detalle->impuesto_porcentaje ?>%</td>
+    </tr>
+    <tr>
+        <th>Subtotal</th>
+        <td>$<?= $venta_detalle->subtotal ?></td>
+    </tr>
+    <tr>
+        <th>Total</th>
+        <td><strong>$<?= $venta_detalle->total ?></strong></td>
+    </tr>
+</table>
+<?= Bform::btn_editar("venta_detalle/editar/{$venta_detalle->id}", "Editar") ?>

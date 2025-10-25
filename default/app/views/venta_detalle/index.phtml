@@ -1,0 +1,38 @@
+<?= Bform::btn_agregar("venta_detalle/registrar", "Registrar") ?>
+<table class="table table-sm table-hover table-striped">
+    <thead>
+    <tr>
+        <th>Acción</th>
+        <th>Venta</th>
+        <th>Fruta</th>
+        <th>Descripción</th>
+        <th>Unidad</th>
+        <th>Cantidad</th>
+        <th>Precio Unitario</th>
+        <th>Descuento</th>
+        <th>Impuesto (%)</th>
+        <th>Subtotal</th>
+        <th>Total</th>
+    </tr>
+    </thead>
+    <tbody>
+    <?php foreach ($venta_detalles as $d): ?>
+        <tr>
+            <td>
+                <?= Html::link("venta_detalle/ver/{$d->id}", "ver") ?>
+            </td>
+            <td><?= $d->getVenta() -> folio ?></td>
+            <td><?= $d->getFruta() -> nombre?></td>
+            <td><?= $d->descripcion ?></td>
+            <td><?= $d->unidad ?></td>
+            <td><?= $d->cantidad?></td>
+            <td>$<?= $d->precio_unitario?></td>
+            <td>$<?= $d->descuento?></td>
+            <td><?= $d->impuesto_porcentaje?>%</td>
+            <td>$<?= $d->subtotal?></td>
+            <td><strong>$<?= $d->total ?></strong></td>
+        </tr>
+    <?php endforeach; ?>
+    </tbody>
+</table>
+

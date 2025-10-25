@@ -1,0 +1,41 @@
+<?= Bhtml::img("frutas/{$fruta->id}.png", "Imagen {$fruta->nombre}", ["width" => "256px"])?>
+
+<table class="table table-sm table-hover table-striped">
+    <thead>
+    <tr>
+        <td><b>Fruta</b></td>
+        <td><b><?= $fruta->nombre ?></b></td>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+        <td><strong>Color</strong></td>
+        <td><?= $fruta->color ?></td>
+    </tr>
+    <tr>
+        <td><strong>Origen</strong></td>
+        <td><?= $fruta->origen ?></td>
+    </tr>
+    <tr>
+        <td><strong>Precio</strong></td>
+        <td><?= $fruta->precio ?></td>
+    </tr>
+    <tr>
+        <td><strong>Temporada</strong></td>
+        <td><?= $fruta->temporada ?></td>
+    </tr>
+    <tr>
+        <td><strong>Vitamina principal</strong></td>
+        <td><?= $fruta->vitamina_principal ?></td>
+    </tr>
+    <tr>
+        <td><strong>Peso promedio</strong></td>
+        <td><?= $fruta->peso_promedio ?></td>
+    </tr>
+    <tr>
+        <td><strong>¿Es tropical?</strong></td>
+        <td><?= ($fruta->es_tropical) ? "Sí" : "No" ?></td>
+    </tr>
+    </tbody>
+</table>
+<?= Bform::btn_editar("frutas/editar/{$fruta->id}", "Editar") ?>
